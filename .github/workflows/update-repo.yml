@@ -1,0 +1,78 @@
+name: Update package repository
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Check for new source releases every 15 minutes. The check job is cheap;
+    # package downloads, signing, and Pages deployment only run on changes.
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check latest releases against published repository
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: ./scripts/check-updates.sh
+
+  build:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pacman repository tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pacman-package-manager libarchive-tools
+      - name: Fetch latest release packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/fetch-packages.sh incoming
+      - name: Build and sign repository
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/cosmalia-repo-signing-key.asc"
+          trap 'rm -f "$key"' EXIT
+          install -m 600 /dev/null "$key"
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          ./scripts/build-repo.sh incoming public "$key"
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmalia pacman repository</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #121418;
+      color: #e6e8ec;
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; }
+    h2 { margin-top: 2.2rem; font-size: 1.2rem; color: #9fd3ff; }
+    p, li { color: #c9ced8; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    :not(pre) > code {
+      background: #1e232b;
+      border: 1px solid #2c3440;
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #e6e8ec;
+    }
+    pre {
+      background: #1a1f27;
+      border: 1px solid #2c3440;
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    a { color: #8fc7ff; }
+    .fingerprint { word-break: break-all; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Cosmalia pacman repository</h1>
+  <p>Signed pacman packages for Arch Linux (systemd) and Artix Linux (dinit).</p>
+
+  <h2>Repository</h2>
+  <pre><code>[cosmalia]
+SigLevel = Required
+Server = https://grigio.github.io/cosmalia-repo/x86_64</code></pre>
+
+  <h2>Packages</h2>
+  <ul>
+    <li><code>cosmalia-session</code>: Arch Linux systemd session</li>
+    <li><code>cosmalia-session-dinit</code>: Artix Linux dinit session</li>
+    <li><code>cosmic-comp-traffic</code>: compositor dependency for both</li>
+  </ul>
+
+  <h2>Signing key</h2>
+  <p><a href="cosmalia-repo.gpg">cosmalia-repo.gpg</a><br>
+  <code class="fingerprint">2CA9C0157338039326B8EBA5F346B6CF0A04CDCF</code></p>
+  <pre><code>curl -fsSLO https://grigio.github.io/cosmalia-repo/cosmalia-repo.gpg
+sudo pacman-key --add cosmalia-repo.gpg
+sudo pacman-key --lsign-key 2CA9C0157338039326B8EBA5F346B6CF0A04CDCF</code></pre>
+
+  <h2>Install</h2>
+  <pre><code># Arch Linux
+sudo pacman -Syu
+sudo pacman -S cosmalia-session
+
+# Artix Linux (dinit)
+sudo pacman -Syu
+sudo pacman -S cosmic-comp-traffic cosmalia-session-dinit</code></pre>
+
+  <p><a href="https://github.com/grigio/cosmalia-repo">Source and instructions</a></p>
+</main>
+</body>
+</html>
