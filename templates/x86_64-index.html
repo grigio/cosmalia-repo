@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmalia x86_64 repository</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #121418;
+      color: #e6e8ec;
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 40px 24px 64px; }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    h2 { margin-top: 2rem; font-size: 1.15rem; color: #9fd3ff; }
+    p { color: #c9ced8; }
+    a { color: #8fc7ff; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .small { font-size: 0.85rem; color: #9aa5b4; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      border-bottom: 1px solid #2c3440;
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: #9aa5b4; font-size: 0.85rem; font-weight: 600; }
+    .digest { word-break: break-all; font-size: 0.82rem; color: #c9ced8; }
+    ul { padding-left: 1.2rem; color: #c9ced8; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="small"><a href="../">Cosmalia package repository</a></p>
+  <h1>Cosmalia x86_64 repository</h1>
+  <p>Signed pacman packages for Arch Linux (systemd) and Artix Linux (dinit). Pacman fetches the database files directly; this page is a human-readable listing.</p>
+
+  <h2>Repository files</h2>
+  <ul>
+    <li><a href="cosmalia.db">cosmalia.db</a> (<a href="cosmalia.db.sig">signature</a>)</li>
+    <li><a href="cosmalia.files">cosmalia.files</a> (<a href="cosmalia.files.sig">signature</a>)</li>
+    <li><a href="manifest.txt">manifest.txt</a>, source tags and SHA-256 digests</li>
+    <li><a href="../cosmalia-repo.gpg">cosmalia-repo.gpg</a>, repository signing key</li>
+  </ul>
+
+  <h2>Packages</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Package</th>
+          <th>Source release</th>
+          <th>SHA-256</th>
+        </tr>
+      </thead>
+      <tbody>
+<!-- PACKAGE_ROWS -->
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Install</h2>
+  <p>See the <a href="../">main page</a> or the <a href="https://github.com/grigio/cosmalia-repo">repository README</a> for setup instructions.</p>
+</main>
+</body>
+</html>

@@ -45,7 +45,7 @@ sudo pacman -Syu
 Arch Linux (systemd):
 
 ```sh
-sudo pacman -S cosmalia-session
+sudo pacman -S cosmic-comp-traffic cosmalia-session
 ```
 
 Artix Linux (dinit):
@@ -54,7 +54,7 @@ Artix Linux (dinit):
 sudo pacman -S cosmic-comp-traffic cosmalia-session-dinit
 ```
 
-Installing `cosmic-comp-traffic` explicitly on Artix makes sure pacman selects the replacement for the stock `cosmic-comp` package. `cosmalia-session` depends on `cosmic-comp-traffic` directly. The other dependencies come from the distribution repositories.
+Installing `cosmic-comp-traffic` explicitly on both Arch and Artix makes sure pacman selects the replacement for the stock `cosmic-comp` package. `cosmalia-session` also depends on `cosmic-comp-traffic` directly, so `sudo pacman -S cosmalia-session` alone will pull it in. The other dependencies come from the distribution repositories.
 
 ## Automatic updates
 

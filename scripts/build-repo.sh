@@ -158,5 +158,28 @@ if [[ -f "$repo_root/index.html" ]]; then
   install -m 644 "$repo_root/index.html" "$out/index.html"
 fi
 
+index_template="$repo_root/templates/x86_64-index.html"
+[[ -f "$index_template" ]] || { echo "error: missing $index_template" >&2; exit 1; }
+awk -v manifest="$incoming/manifest.txt" '
+  /<!-- PACKAGE_ROWS -->/ {
+    while ((getline line < manifest) > 0) {
+      n = split(line, f, "\t")
+      if (n < 4) continue
+      repo = f[1]
+      tag = f[2]
+      asset = f[3]
+      digest = f[4]
+      printf "        <tr>\n"
+      printf "          <td><a href=\"%s\">%s</a><br><a class=\"small\" href=\"%s.sig\">detached signature</a></td>\n", asset, asset, asset
+      printf "          <td><a href=\"https://github.com/grigio/%s/releases/tag/%s\">%s %s</a></td>\n", repo, tag, repo, tag
+      printf "          <td><code class=\"digest\">%s</code></td>\n", digest
+      printf "        </tr>\n"
+    }
+    close(manifest)
+    next
+  }
+  { print }
+' "$index_template" > "$out/x86_64/index.html"
+
 echo "Repository built in $out:"
 find "$out" -maxdepth 2 -type f -printf '  %P\n' | sort
