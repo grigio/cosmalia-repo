@@ -7,6 +7,7 @@ Public signed pacman repository for the Cosmalia packages, served from GitHub Pa
 - `cosmalia-session` for Arch Linux (systemd)
 - `cosmalia-session-dinit` for Artix Linux (dinit)
 - `cosmic-comp-traffic`, the shared compositor dependency
+- `tinyasr-blood`, a Wayland speech-to-text overlay
 
 The repository does not build packages. It downloads existing GitHub release assets from the corresponding `grigio` source repositories, verifies and signs them, builds a pacman database, and deploys the static output to GitHub Pages.
 

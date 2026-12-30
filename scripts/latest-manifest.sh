@@ -9,6 +9,7 @@ sources=(
   "cosmalia-session"
   "cosmalia-session-dinit"
   "cosmic-comp-traffic"
+  "tinyasr-blood"
 )
 
 for repo in "${sources[@]}"; do

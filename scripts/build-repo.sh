@@ -6,6 +6,7 @@ expected_packages=(
   "cosmalia-session"
   "cosmalia-session-dinit"
   "cosmic-comp-traffic"
+  "tinyasr-blood"
 )
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)

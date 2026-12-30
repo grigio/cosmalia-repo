@@ -15,6 +15,7 @@ It contains the latest GitHub release package from each source repository:
 | `cosmalia-session` | [grigio/cosmalia-session](https://github.com/grigio/cosmalia-session) | Arch Linux, systemd |
 | `cosmalia-session-dinit` | [grigio/cosmalia-session-dinit](https://github.com/grigio/cosmalia-session-dinit) | Artix Linux, dinit |
 | `cosmic-comp-traffic` | [grigio/cosmic-comp-traffic](https://github.com/grigio/cosmic-comp-traffic) | Dependency for both session packages |
+| `tinyasr-blood` | [grigio/tinyasr-blood](https://github.com/grigio/tinyasr-blood) | Wayland speech-to-text overlay |
 
 The packages are built by their source repositories. This repository signs and indexes the latest release assets.
 
@@ -54,6 +55,12 @@ Artix Linux (dinit):
 sudo pacman -S cosmic-comp-traffic cosmalia-session-dinit
 ```
 
+Standalone package:
+
+```sh
+sudo pacman -S tinyasr-blood
+```
+
 Installing `cosmic-comp-traffic` explicitly on both Arch and Artix makes sure pacman selects the replacement for the stock `cosmic-comp` package. `cosmalia-session` also depends on `cosmic-comp-traffic` directly, so `sudo pacman -S cosmalia-session` alone will pull it in. The other dependencies come from the distribution repositories.
 
 ## Automatic updates
@@ -61,7 +68,7 @@ Installing `cosmic-comp-traffic` explicitly on both Arch and Artix makes sure pa
 The workflow in `.github/workflows/update-repo.yml`:
 
 1. Runs every 15 minutes, on pushes to `main`, and on manual dispatch.
-2. Queries the latest release of the three source repositories and compares it with the published `x86_64/manifest.txt`.
+2. Queries the latest release of the four source repositories and compares it with the published `x86_64/manifest.txt`.
 3. On a change, downloads each release `.pkg.tar.zst`, verifies the sha256 digest reported by GitHub, and checks the package metadata.
 4. Signs each package as a detached `.sig`, rebuilds the pacman database with `repo-add --sign`, and deploys the result to GitHub Pages.
 
